@@ -30,6 +30,6 @@ LangGraph, CrewAI, Pinecone, Supabase, SpaCy, NLTK, Playwright, Selenium, CatBoo
 
 ## Portfolio and contact
 
-- Portfolio: [[https://alatouaibi.github.io]([[https://alatouaibi.github.io/Ala-Touaibi.github.io/]([https://alatouaibi.github.io/])])](https://alatouaibi.github.io)
+- Portfolio: https://alatouaibi.github.io
 - LinkedIn: https://www.linkedin.com/in/ala-touaibi-921597292
 - Email: alaeddinetouaibi@gmail.com
