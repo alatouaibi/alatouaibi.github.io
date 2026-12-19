@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ala Touaibi | AI Engineer, Agentic AI and Automation</title>
+<meta name="description" content="Ala Touaibi is an AI Engineer building LLM chatbots, agentic RAG systems, n8n automations and machine learning models for production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ebdd;--surface:#fbf7ef;--ink:#2b2118;--muted:#76665a;--line:#e0d3bd;--accent:#3d5a45;--accent2:#a1692a;--chip:#eadfca;--in:#ebe1cf;--out:#3d5a45;--outt:#fbf7ef}
+:root[data-theme=dark]{--bg:#1c1610;--surface:#271f16;--ink:#f1e8d8;--muted:#b3a38d;--line:#3a2f22;--accent:#d9b57c;--accent2:#a8c796;--chip:#33291d;--in:#33291d;--out:#d9b57c;--outt:#1c1610}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(1100px 500px at 85% -8%,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:"Fraunces",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px}
+.nav b{font-family:"Fraunces",sans-serif;font-size:20px}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:6px;font-size:16px}
+.nav nav a:hover,.nav nav a.on{color:var(--ink);background:var(--chip)}
+#theme{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 11px;font:inherit;font-size:15px;cursor:pointer;margin-left:6px}
+.hero{padding:64px 0 84px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+h1{font-size:clamp(38px,5.6vw,62px);font-weight:700;letter-spacing:-.015em}
+.type{font-family:"Fraunces",sans-serif;font-size:clamp(20px,2.6vw,26px);margin:22px 0 6px;min-height:1.4em;color:var(--accent2);font-weight:500}
+.type::after{content:"";display:inline-block;width:2px;height:1em;background:var(--accent2);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:18px;max-width:33em;margin:12px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--accent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--accent);color:var(--outt)}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(70,48,20,.35)}
+.demo header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.chat{height:262px;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:82%;padding:9px 13px;border-radius:12px;font-size:15px;line-height:1.45;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.msg.in{background:var(--in);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.out{background:var(--out);color:var(--outt);align-self:flex-end;border-bottom-right-radius:3px}
+.dots{display:flex;gap:4px;padding:12px 14px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:pulse 1s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+.stages{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stage{font-size:13px;padding:4px 10px;border-radius:20px;border:1.5px solid var(--line);color:var(--muted);transition:all .3s}
+.stage.on{border-color:var(--accent2);color:var(--accent2);background:color-mix(in srgb,var(--accent2) 12%,transparent)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2.t{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+.sub{color:var(--muted);margin:0 0 28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.f{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:20px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.f:hover{border-color:var(--accent)}
+.f[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--outt)}
+.clear{color:var(--accent);background:none;border:0;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s,filter .2s}
+.card.show{opacity:1;transform:none}
+.card:hover{border-color:var(--accent);box-shadow:0 14px 30px -20px var(--accent)}
+.card.hide{display:none}
+.card.dim{filter:grayscale(1);opacity:.35}
+.card h3{font-size:21px}
+.card .org{color:var(--muted);font-size:14px;margin-top:-4px}
+.card p{margin:0;font-size:16px}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.more>div{overflow:hidden}
+.card[aria-expanded=true] .more{grid-template-rows:1fr}
+.more ul{margin:4px 0 4px;padding-left:18px;font-size:15px;color:var(--muted)}
+.tog{align-self:flex-start;background:none;border:0;color:var(--accent);font:inherit;font-size:15px;cursor:pointer;padding:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:auto 0 0;list-style:none}
+.chips li{background:var(--chip);border-radius:4px;padding:2px 9px;font-size:13px}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 40px}
+.skillgrid h3{font-size:19px;color:var(--accent2);margin-bottom:12px}
+.sk{display:flex;flex-wrap:wrap;gap:8px}
+.sk button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 11px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+.sk button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sk button[aria-pressed=true]{background:var(--accent);color:var(--outt);border-color:var(--accent)}
+.tl{position:relative;padding-left:26px;margin-bottom:32px}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:-32px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:-6px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl h3{font-size:21px}.tl .meta{color:var(--muted);font-size:15px;margin:4px 0 8px}
+.tl ul{margin:0;padding-left:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
+.two h3{font-size:19px;margin-bottom:12px}
+.two p{margin:0 0 14px}.two small{color:var(--muted);display:block}
+footer{padding:72px 0 56px;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(32px,5vw,54px);margin-bottom:14px}
+footer p{color:var(--muted);max-width:32em}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.hero{padding-top:30px}.nav nav a{display:none}.nav nav #theme{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="nav"><div class="wrap"><b>Ala Touaibi</b>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch light or dark theme">Dark</button></nav></div></header>
+
+<div class="wrap">
+<div class="hero">
+<div>
+<h1>AI Engineer building agents that work for real businesses.</h1>
+<div class="type" id="type" aria-hidden="true"></div>
+<p class="lead">1+ year of experience in LLM chatbots, agentic RAG, workflow automation and machine learning, from data preparation to production.</p>
+<div class="btns"><a class="btn pri" href="#projects">See my projects</a><a class="btn" href="mailto:alaeddinetouaibi@gmail.com">Email me</a></div>
+</div>
+<div class="demo" aria-label="Animated example of a WhatsApp sales agent">
+<header><span>Example: dealership WhatsApp agent</span><span class="live"><i></i>Live demo</span></header>
+<div class="chat" id="chat"></div>
+<div class="stages"><span class="stage" id="s0">Lead captured</span><span class="stage" id="s1">Buyer qualified</span><span class="stage" id="s2">CRM updated</span><span class="stage" id="s3">Follow-up scheduled</span></div>
+</div>
+</div>
+</div>
+
+<section id="projects"><div class="wrap">
+<h2 class="t">Projects</h2>
+<p class="sub">Filter by type, or pick a skill below to see where I used it.</p>
+<div class="filters" id="filters">
+<button class="f" aria-pressed="true" data-c="all">All</button>
+<button class="f" aria-pressed="false" data-c="agents">Agents and automation</button>
+<button class="f" aria-pressed="false" data-c="ml">Machine learning</button>
+<button class="f" aria-pressed="false" data-c="vision">NLP and vision</button>
+<button class="clear" id="clear">Clear skill filter</button>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="t">Skills</h2>
+<p class="sub">Select a skill to highlight the projects that use it.</p>
+<div class="skillgrid" id="skills-box"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2 class="t" style="margin-bottom:30px">Experience and education</h2>
+<div class="tl"><h3>AI Engineer, Click4You</h3><div class="meta">UAE, 10/2025 to present</div>
+<ul><li>Delivered four AI products: an AI CRM, two multilingual chatbots and a price prediction engine.</li><li>Covered the full cycle from data collection and model evaluation to automation and deployment.</li></ul></div>
+<div class="tl"><h3>AI and data internships</h3><div class="meta">WIC MIC (2025), INS (2023 and 2024), Horizon Data (2022)</div>
+<ul><li>NLP, computer vision and PDF data extraction projects, plus an embedded systems kit with a custom PCB.</li></ul></div>
+<div class="two">
+<div><h3>Education</h3>
+<p>Engineering Degree, AI and Data Science<small>University of Ibn Khaldoun, Sokra, 2022 to 2025</small></p>
+<p>Bachelor's Degree, Embedded Systems<small>Higher Institute of Computer Science, Ariana, 2019 to 2022</small></p></div>
+<div><h3>Certificates and languages</h3>
+<p>IBM Project Management, IBM DevOps, Google SIAD, Cisco CyberOps</p>
+<p>Arabic (native), English (fluent), French (fluent), German (beginner)</p></div>
+</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<h2>Let's talk about your AI project.</h2>
+<p>Open to Machine Learning and AI Engineer roles focused on LLM applications and automation.</p>
+<div class="links">
+<a class="btn pri" href="mailto:alaeddinetouaibi@gmail.com">alaeddinetouaibi@gmail.com</a>
+<a class="btn" href="https://www.linkedin.com/in/ala-touaibi-921597292">LinkedIn</a>
+<a class="btn" href="https://github.com/alatouaibi">GitHub</a>
+<a class="btn" href="tel:+21692813691">+216 92 813 691</a>
+</div></div></footer>
+
+<script>
+const $=s=>document.querySelector(s), reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* theme */
+const root=document.documentElement, tb=$("#theme");
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==="dark"?"Light":"Dark"}
+setTheme(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+/* progress bar + scroll spy */
+const links=[...document.querySelectorAll(".nav nav a")];
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+let cur="";document.querySelectorAll("section,footer").forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+/* typed roles */
+const roles=["WhatsApp sales agents","multilingual logistics chatbots","agentic RAG pipelines","price prediction models"];
+const ty=$("#type");let ri=0,ci=0,del=false;
+function tick(){const w=roles[ri];ty.textContent="I build "+w.slice(0,ci);
+if(!del&&ci===w.length){del=true;return setTimeout(tick,1600)}
+if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+ci+=del?-1:1;setTimeout(tick,del?28:55)}
+reduce?ty.textContent="I build "+roles[0]:tick();
+/* chat demo */
+const script=[["in","Hi, is the Land Cruiser from your ad still available?",0],["out","Yes, it is. Are you buying for yourself, and what budget do you have in mind?",1],["in","For myself. Around 120k AED, and I can come this week.",null],["out","Great. I saved your details and booked a viewing slot for Thursday. I'll send a reminder the day before.",2]];
+const chat=$("#chat");const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stg=i=>{for(let k=0;k<=i;k++)$("#s"+k).classList.add("on")};
+function add(t,x){const d=document.createElement("div");d.className="msg "+t;d.textContent=x;chat.appendChild(d);while(chat.children.length>4)chat.firstChild.remove();return d}
+async function demo(){
+if(reduce){script.forEach(m=>add(m[0],m[1]));stg(3);return}
+for(;;){chat.innerHTML="";document.querySelectorAll(".stage").forEach(s=>s.classList.remove("on"));
+for(const [t,x,s] of script){
+ if(t==="out"){const d=document.createElement("div");d.className="msg out dots";d.innerHTML="<span></span><span></span><span></span>";chat.appendChild(d);await sleep(1100);d.remove()}
+ else await sleep(900);
+ add(t,x);if(s===0)stg(0);if(s===1)stg(1);if(s===2){stg(2);await sleep(500);stg(3)}
+ await sleep(900)}
+await sleep(3500)}}
+demo();
+/* projects data */
+const P=[
+{c:"agents",n:"SA Plus: AI CRM and WhatsApp automation",o:"Click4You, used-car dealerships",d:"An end-to-end sales assistant for car dealerships that turns WhatsApp conversations into qualified leads.",b:["Automated lead capture and buyer qualification","Intelligent follow-up workflows","WhatsApp compliance mechanisms built in"],t:["n8n","LLM agents","WhatsApp","CRM"]},
+{c:"ml",n:"Automotive value engine",o:"Click4You, UAE used-car market",d:"Predicts a price range for used cars from scraped marketplace and Instagram data.",b:["Scraped, parsed and cleaned UAE listings","Compared CatBoost, LightGBM and XGBoost","Agentic RAG adds dealership expertise and market insight"],t:["Playwright","CatBoost","LightGBM","XGBoost","Agentic RAG","Python"]},
+{c:"agents",n:"Logistics chatbot (German and English)",o:"Click4You, Austria",d:"A multilingual assistant for logistics customer service and operational questions.",b:["German and English support","Handles operational inquiries"],t:["LLM agents","NLP","Python"]},
+{c:"agents",n:"Logistics agentic chatbot (French and English)",o:"Click4You, Paris",d:"An agent that automates customer service and streamlines logistics operations.",b:["Shipment tracking and delivery status","Pickup-point information and shipping requests","Logistics FAQs"],t:["LangGraph","LangChain","Agentic RAG","FastAPI"]},
+{c:"vision",n:"Automated fabric tagging",o:"Internship, WIC MIC",d:"Groups fabrics by textile characteristics and lets users identify them through a chatbot.",b:["BERT embeddings and TF-IDF","UMAP and K-Means clustering","NLP chatbot for tag retrieval"],t:["BERT","UMAP","K-Means","NLP"]},
+{c:"vision",n:"Building detection from satellite imagery",o:"Internship, INS",d:"Detects and counts buildings in Tunisian municipalities.",b:["Deep learning and image segmentation","Geospatial data analysis"],t:["Deep learning","Segmentation","Python"]},
+{c:"vision",n:"Real-time face recognition",o:"Personal project",d:"Detects and recognizes one or several faces in a live camera stream.",b:["Works on a live video feed","Handles multiple faces at once"],t:["Computer vision","Python"]},
+{c:"vision",n:"Animal species classifier",o:"Personal project",d:"A CNN that classifies animal species from images.",b:["Image preprocessing","Model optimization"],t:["CNN","Computer vision","Python"]}];
+const grid=$("#grid");
+P.forEach((p,i)=>{const a=document.createElement("article");a.className="card";a.dataset.c=p.c;a.dataset.t=p.t.join("|");a.setAttribute("aria-expanded","false");
+a.innerHTML=`<h3>${p.n}</h3><div class="org">${p.o}</div><p>${p.d}</p><div class="more"><div><ul>${p.b.map(x=>"<li>"+x+"</li>").join("")}</ul></div></div><button class="tog">Show details</button><ul class="chips">${p.t.map(x=>"<li>"+x+"</li>").join("")}</ul>`;
+const btn=a.querySelector(".tog");btn.onclick=()=>{const o=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",!o);btn.textContent=o?"Show details":"Hide details"};
+grid.appendChild(a)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+/* filters */
+let cat="all",skill="";
+function apply(){document.querySelectorAll(".card").forEach(c=>{c.classList.toggle("hide",cat!=="all"&&c.dataset.c!==cat);c.classList.toggle("dim",!!skill&&!c.dataset.t.split("|").includes(skill))});
+document.querySelectorAll(".f").forEach(f=>f.setAttribute("aria-pressed",f.dataset.c===cat));
+document.querySelectorAll("#skills-box button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===skill));
+$("#clear").style.display=skill?"inline":"none"}
+$("#filters").addEventListener("click",e=>{if(e.target.dataset.c){cat=e.target.dataset.c;apply()}});
+$("#clear").onclick=()=>{skill="";apply()};
+/* skills */
+const S={"LLM and agents":["n8n","Agentic RAG","LangChain","LangGraph","LLM agents","CrewAI","Hugging Face"],"Machine learning":["CatBoost","LightGBM","XGBoost","K-Means","UMAP","Feature engineering"],"NLP and vision":["NLP","BERT","CNN","Computer vision","Deep learning","Segmentation"],"Data and scraping":["PostgreSQL","Supabase","Pinecone","MongoDB","Playwright","Selenium"],"Deployment":["Python","FastAPI","Docker","Kubernetes","CI/CD","Git"]};
+const box=$("#skills-box");
+for(const k in S){const d=document.createElement("div");d.innerHTML=`<h3>${k}</h3><div class="sk">${S[k].map(x=>`<button aria-pressed="false">${x}</button>`).join("")}</div>`;box.appendChild(d)}
+box.addEventListener("click",e=>{if(e.target.tagName==="BUTTON"){const v=e.target.textContent;skill=skill===v?"":v;apply();if(skill)$("#projects").scrollIntoView({behavior:reduce?"auto":"smooth"})}});
+apply();
+</script>
+</body>
+</html>
